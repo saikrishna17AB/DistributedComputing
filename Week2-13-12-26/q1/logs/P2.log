@@ -1,0 +1,25 @@
+P2  | L=1   | SEND     | Registration request sent to server | V={P2=1}
+P2  | L=8   | RECEIVE  | Registration reply received [max(1,7) + 1] | V={P1=1, P2=2, S=6}
+P2  | L=17  | RECEIVE  | Question Q1 received from server [max(8,16) + 1] | V={P1=4, P2=3, P3=1, S=13}
+P2  | L=18  | SEND     | Acknowledgement of question Q1 | V={P1=4, P2=4, P3=1, S=13}
+P2  | L=19  | INTERNAL | Selected answer B for Q1 | V={P1=4, P2=5, P3=1, S=13}
+P2  | L=20  | SEND     | Answer B submitted for Q1 | V={P1=4, P2=6, P3=1, S=13}
+P2  | L=30  | RECEIVE  | Answer submission reply received [max(20,29) + 1] | V={P1=6, P2=7, P3=4, S=22}
+P2  | L=46  | RECEIVE  | Result received from server [max(30,45) + 1] | V={P1=9, P2=8, P3=9, S=33}
+P2  | L=47  | SEND     | Acknowledgement of result | V={P1=9, P2=9, P3=9, S=33}
+P2  | L=59  | RECEIVE  | Question Q2 received from server [max(47,58) + 1] | V={P1=11, P2=10, P3=12, S=40}
+P2  | L=60  | SEND     | Acknowledgement of question Q2 | V={P1=11, P2=11, P3=12, S=40}
+P2  | L=61  | INTERNAL | Selected answer B for Q2 | V={P1=11, P2=12, P3=12, S=40}
+P2  | L=62  | SEND     | Answer B submitted for Q2 | V={P1=11, P2=13, P3=12, S=40}
+P2  | L=72  | RECEIVE  | Answer submission reply received [max(62,71) + 1] | V={P1=13, P2=14, P3=14, S=49}
+P2  | L=82  | RECEIVE  | Result received from server [max(72,81) + 1] | V={P1=16, P2=15, P3=16, S=57}
+P2  | L=83  | SEND     | Acknowledgement of result | V={P1=16, P2=16, P3=16, S=57}
+P2  | L=95  | RECEIVE  | Question Q3 received from server [max(83,94) + 1] | V={P1=18, P2=17, P3=19, S=64}
+P2  | L=96  | SEND     | Acknowledgement of question Q3 | V={P1=18, P2=18, P3=19, S=64}
+P2  | L=97  | INTERNAL | Selected answer A for Q3 | V={P1=18, P2=19, P3=19, S=64}
+P2  | L=98  | SEND     | Answer A submitted for Q3 | V={P1=18, P2=20, P3=19, S=64}
+P2  | L=108 | RECEIVE  | Answer submission reply received [max(98,107) + 1] | V={P1=20, P2=21, P3=21, S=73}
+P2  | L=117 | RECEIVE  | Result received from server [max(108,116) + 1] | V={P1=23, P2=22, P3=23, S=80}
+P2  | L=118 | SEND     | Acknowledgement of result | V={P1=23, P2=23, P3=23, S=80}
+P2  | L=130 | RECEIVE  | Result received from server [max(118,129) + 1] | V={P1=25, P2=24, P3=26, S=87}
+P2  | L=131 | SEND     | Acknowledgement of result | V={P1=25, P2=25, P3=26, S=87}

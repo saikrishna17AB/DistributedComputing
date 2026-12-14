@@ -1,0 +1,114 @@
+S   | L=2   | RECEIVE  | Registration request from P1 [max(0,1) + 1] | V={P1=1, S=1}
+S   | L=3   | INTERNAL | Participant P1 registered | V={P1=1, S=2}
+S   | L=4   | SEND     | Reply sent to P1: Successfully registered as P1 | V={P1=1, S=3}
+S   | L=5   | RECEIVE  | Registration request from P2 [max(4,1) + 1] | V={P1=1, P2=1, S=4}
+S   | L=6   | INTERNAL | Participant P2 registered | V={P1=1, P2=1, S=5}
+S   | L=7   | SEND     | Reply sent to P2: Successfully registered as P2 | V={P1=1, P2=1, S=6}
+S   | L=8   | RECEIVE  | Registration request from P3 [max(7,1) + 1] | V={P1=1, P2=1, P3=1, S=7}
+S   | L=9   | INTERNAL | Participant P3 registered | V={P1=1, P2=1, P3=1, S=8}
+S   | L=10  | SEND     | Reply sent to P3: Successfully registered as P3 | V={P1=1, P2=1, P3=1, S=9}
+S   | L=11  | INTERNAL | Prepare question Q1 | V={P1=1, P2=1, P3=1, S=10}
+S   | L=12  | SEND     | Question Q1 sent to P1 | V={P1=1, P2=1, P3=1, S=11}
+S   | L=15  | RECEIVE  | Question acknowledgement from P1 [max(12,14) + 1] | V={P1=4, P2=1, P3=1, S=12}
+S   | L=16  | SEND     | Question Q1 sent to P2 | V={P1=4, P2=1, P3=1, S=13}
+S   | L=19  | RECEIVE  | Question acknowledgement from P2 [max(16,18) + 1] | V={P1=4, P2=4, P3=1, S=14}
+S   | L=20  | SEND     | Question Q1 sent to P3 | V={P1=4, P2=4, P3=1, S=15}
+S   | L=23  | RECEIVE  | Question acknowledgement from P3 [max(20,22) + 1] | V={P1=4, P2=4, P3=4, S=16}
+S   | L=24  | RECEIVE  | Answer reception: P1 submitted A for Q1 [max(23,16) + 1] | V={P1=6, P2=4, P3=4, S=17}
+S   | L=25  | INTERNAL | Accept answer from P1 submitted at (L=16, ID=P1) | V={P1=6, P2=4, P3=4, S=18}
+S   | L=26  | SEND     | Reply sent to P1: Answer A accepted | V={P1=6, P2=4, P3=4, S=19}
+S   | L=27  | RECEIVE  | Answer reception: P2 submitted B for Q1 [max(26,20) + 1] | V={P1=6, P2=6, P3=4, S=20}
+S   | L=28  | INTERNAL | Accept answer from P2 submitted at (L=20, ID=P2) | V={P1=6, P2=6, P3=4, S=21}
+S   | L=29  | SEND     | Reply sent to P2: Answer B accepted | V={P1=6, P2=6, P3=4, S=22}
+S   | L=30  | RECEIVE  | Answer reception: P3 submitted C for Q1 [max(29,24) + 1] | V={P1=6, P2=6, P3=6, S=23}
+S   | L=31  | INTERNAL | Accept answer from P3 submitted at (L=24, ID=P3) | V={P1=6, P2=6, P3=6, S=24}
+S   | L=32  | SEND     | Reply sent to P3: Answer C accepted | V={P1=6, P2=6, P3=6, S=25}
+S   | L=36  | RECEIVE  | Answer reception: P3 submitted A for Q1 [max(32,35) + 1] | V={P1=6, P2=6, P3=9, S=26}
+S   | L=37  | INTERNAL | Reject answer from P3: Duplicate answer. Already submitted | V={P1=6, P2=6, P3=9, S=27}
+S   | L=38  | SEND     | Reply sent to P3: Rejected: Duplicate answer. Already submitted | V={P1=6, P2=6, P3=9, S=28}
+S   | L=39  | INTERNAL | Close question Q1 | V={P1=6, P2=6, P3=9, S=29}
+S   | L=40  | INTERNAL | Score update: P2 = 10 | V={P1=6, P2=6, P3=9, S=30}
+S   | L=41  | SEND     | Result sent to P1 | V={P1=6, P2=6, P3=9, S=31}
+S   | L=44  | RECEIVE  | Result acknowledgement from P1 [max(41,43) + 1] | V={P1=9, P2=6, P3=9, S=32}
+S   | L=45  | SEND     | Result sent to P2 | V={P1=9, P2=6, P3=9, S=33}
+S   | L=48  | RECEIVE  | Result acknowledgement from P2 [max(45,47) + 1] | V={P1=9, P2=9, P3=9, S=34}
+S   | L=49  | SEND     | Result sent to P3 | V={P1=9, P2=9, P3=9, S=35}
+S   | L=52  | RECEIVE  | Result acknowledgement from P3 [max(49,51) + 1] | V={P1=9, P2=9, P3=12, S=36}
+S   | L=53  | INTERNAL | Prepare question Q2 | V={P1=9, P2=9, P3=12, S=37}
+S   | L=54  | SEND     | Question Q2 sent to P1 | V={P1=9, P2=9, P3=12, S=38}
+S   | L=57  | RECEIVE  | Question acknowledgement from P1 [max(54,56) + 1] | V={P1=11, P2=9, P3=12, S=39}
+S   | L=58  | SEND     | Question Q2 sent to P2 | V={P1=11, P2=9, P3=12, S=40}
+S   | L=61  | RECEIVE  | Question acknowledgement from P2 [max(58,60) + 1] | V={P1=11, P2=11, P3=12, S=41}
+S   | L=62  | SEND     | Question Q2 sent to P3 | V={P1=11, P2=11, P3=12, S=42}
+S   | L=65  | RECEIVE  | Question acknowledgement from P3 [max(62,64) + 1] | V={P1=11, P2=11, P3=14, S=43}
+S   | L=66  | RECEIVE  | Answer reception: P1 submitted A for Q2 [max(65,58) + 1] | V={P1=13, P2=11, P3=14, S=44}
+S   | L=67  | INTERNAL | Accept answer from P1 submitted at (L=58, ID=P1) | V={P1=13, P2=11, P3=14, S=45}
+S   | L=68  | SEND     | Reply sent to P1: Answer A accepted | V={P1=13, P2=11, P3=14, S=46}
+S   | L=69  | RECEIVE  | Answer reception: P2 submitted B for Q2 [max(68,62) + 1] | V={P1=13, P2=13, P3=14, S=47}
+S   | L=70  | INTERNAL | Accept answer from P2 submitted at (L=62, ID=P2) | V={P1=13, P2=13, P3=14, S=48}
+S   | L=71  | SEND     | Reply sent to P2: Answer B accepted | V={P1=13, P2=13, P3=14, S=49}
+S   | L=72  | RECEIVE  | Answer reception: P3 submitted C for Q2 [max(71,66) + 1] | V={P1=13, P2=13, P3=16, S=50}
+S   | L=73  | INTERNAL | Accept answer from P3 submitted at (L=66, ID=P3) | V={P1=13, P2=13, P3=16, S=51}
+S   | L=74  | SEND     | Reply sent to P3: Answer C accepted | V={P1=13, P2=13, P3=16, S=52}
+S   | L=75  | INTERNAL | Close question Q2 | V={P1=13, P2=13, P3=16, S=53}
+S   | L=76  | INTERNAL | Score update: P1 = 10 | V={P1=13, P2=13, P3=16, S=54}
+S   | L=77  | SEND     | Result sent to P1 | V={P1=13, P2=13, P3=16, S=55}
+S   | L=80  | RECEIVE  | Result acknowledgement from P1 [max(77,79) + 1] | V={P1=16, P2=13, P3=16, S=56}
+S   | L=81  | SEND     | Result sent to P2 | V={P1=16, P2=13, P3=16, S=57}
+S   | L=84  | RECEIVE  | Result acknowledgement from P2 [max(81,83) + 1] | V={P1=16, P2=16, P3=16, S=58}
+S   | L=85  | SEND     | Result sent to P3 | V={P1=16, P2=16, P3=16, S=59}
+S   | L=88  | RECEIVE  | Result acknowledgement from P3 [max(85,87) + 1] | V={P1=16, P2=16, P3=19, S=60}
+S   | L=89  | INTERNAL | Prepare question Q3 | V={P1=16, P2=16, P3=19, S=61}
+S   | L=90  | SEND     | Question Q3 sent to P1 | V={P1=16, P2=16, P3=19, S=62}
+S   | L=93  | RECEIVE  | Question acknowledgement from P1 [max(90,92) + 1] | V={P1=18, P2=16, P3=19, S=63}
+S   | L=94  | SEND     | Question Q3 sent to P2 | V={P1=18, P2=16, P3=19, S=64}
+S   | L=97  | RECEIVE  | Question acknowledgement from P2 [max(94,96) + 1] | V={P1=18, P2=18, P3=19, S=65}
+S   | L=98  | SEND     | Question Q3 sent to P3 | V={P1=18, P2=18, P3=19, S=66}
+S   | L=101 | RECEIVE  | Question acknowledgement from P3 [max(98,100) + 1] | V={P1=18, P2=18, P3=21, S=67}
+S   | L=102 | RECEIVE  | Answer reception: P1 submitted A for Q3 [max(101,94) + 1] | V={P1=20, P2=18, P3=21, S=68}
+S   | L=103 | INTERNAL | Accept answer from P1 submitted at (L=94, ID=P1) | V={P1=20, P2=18, P3=21, S=69}
+S   | L=104 | SEND     | Reply sent to P1: Answer A accepted | V={P1=20, P2=18, P3=21, S=70}
+S   | L=105 | RECEIVE  | Answer reception: P2 submitted A for Q3 [max(104,98) + 1] | V={P1=20, P2=20, P3=21, S=71}
+S   | L=106 | INTERNAL | Accept answer from P2 submitted at (L=98, ID=P2) | V={P1=20, P2=20, P3=21, S=72}
+S   | L=107 | SEND     | Reply sent to P2: Answer A accepted | V={P1=20, P2=20, P3=21, S=73}
+S   | L=108 | RECEIVE  | Answer reception: P3 submitted A for Q3 [max(107,102) + 1] | V={P1=20, P2=20, P3=23, S=74}
+S   | L=109 | INTERNAL | Accept answer from P3 submitted at (L=102, ID=P3) | V={P1=20, P2=20, P3=23, S=75}
+S   | L=110 | SEND     | Reply sent to P3: Answer A accepted | V={P1=20, P2=20, P3=23, S=76}
+S   | L=111 | INTERNAL | Close question Q3 | V={P1=20, P2=20, P3=23, S=77}
+S   | L=112 | SEND     | Result sent to P1 | V={P1=20, P2=20, P3=23, S=78}
+S   | L=115 | RECEIVE  | Result acknowledgement from P1 [max(112,114) + 1] | V={P1=23, P2=20, P3=23, S=79}
+S   | L=116 | SEND     | Result sent to P2 | V={P1=23, P2=20, P3=23, S=80}
+S   | L=119 | RECEIVE  | Result acknowledgement from P2 [max(116,118) + 1] | V={P1=23, P2=23, P3=23, S=81}
+S   | L=120 | SEND     | Result sent to P3 | V={P1=23, P2=23, P3=23, S=82}
+S   | L=123 | RECEIVE  | Result acknowledgement from P3 [max(120,122) + 1] | V={P1=23, P2=23, P3=26, S=83}
+S   | L=124 | INTERNAL | Quiz finished | V={P1=23, P2=23, P3=26, S=84}
+S   | L=125 | SEND     | Result sent to P1 | V={P1=23, P2=23, P3=26, S=85}
+S   | L=128 | RECEIVE  | Result acknowledgement from P1 [max(125,127) + 1] | V={P1=25, P2=23, P3=26, S=86}
+S   | L=129 | SEND     | Result sent to P2 | V={P1=25, P2=23, P3=26, S=87}
+S   | L=132 | RECEIVE  | Result acknowledgement from P2 [max(129,131) + 1] | V={P1=25, P2=25, P3=26, S=88}
+S   | L=133 | SEND     | Result sent to P3 | V={P1=25, P2=25, P3=26, S=89}
+S   | L=136 | RECEIVE  | Result acknowledgement from P3 [max(133,135) + 1] | V={P1=25, P2=25, P3=28, S=90}
+S   | L=1   | INTERNAL | Prepare question Q1 | V={S=1}
+S   | L=2   | INTERNAL | Close question Q1 | V={S=2}
+S   | L=3   | INTERNAL | Prepare question Q2 | V={S=3}
+S   | L=1   | INTERNAL | Prepare question Q1 | V={S=1}
+S   | L=1   | INTERNAL | Prepare question Q1 | V={S=1}
+S   | L=2   | INTERNAL | Close question Q1 | V={S=2}
+S   | L=3   | INTERNAL | Prepare question Q2 | V={S=3}
+S   | L=1   | INTERNAL | Prepare question Q1 | V={S=1}
+S   | L=1   | INTERNAL | Prepare question Q1 | V={S=1}
+S   | L=2   | INTERNAL | Close question Q1 | V={S=2}
+S   | L=3   | INTERNAL | Prepare question Q2 | V={S=3}
+S   | L=1   | INTERNAL | Prepare question Q1 | V={S=1}
+S   | L=2   | RECEIVE  | Registration request from P1 [max(1,1) + 1] | V={P1=1, S=2}
+S   | L=3   | INTERNAL | Participant P1 registered | V={P1=1, S=3}
+S   | L=4   | SEND     | Reply sent to P1: Successfully registered as P1 | V={P1=1, S=4}
+S   | L=5   | INTERNAL | Close question Q1 | V={P1=1, S=5}
+S   | L=6   | SEND     | Result sent to P1 | V={P1=1, S=6}
+S   | L=9   | RECEIVE  | Result acknowledgement from P1 [max(6,8) + 1] | V={P1=4, S=7}
+S   | L=10  | INTERNAL | Prepare question Q2 | V={P1=4, S=8}
+S   | L=11  | SEND     | Question Q2 sent to P1 | V={P1=4, S=9}
+S   | L=14  | RECEIVE  | Question acknowledgement from P1 [max(11,13) + 1] | V={P1=6, S=10}
+S   | L=16  | RECEIVE  | Answer reception: P1 submitted A for Q2 [max(14,15) + 1] | V={P1=8, S=11}
+S   | L=17  | INTERNAL | Accept answer from P1 submitted at (L=15, ID=P1) | V={P1=8, S=12}
+S   | L=18  | SEND     | Reply sent to P1: Answer A accepted | V={P1=8, S=13}
